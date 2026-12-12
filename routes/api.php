@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MarketplaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,9 +14,14 @@ Route::get('/ping', function () {
 // =====================================================================
 // MODUL 1 — ANDIKA (Autentikasi, Akun Petani & Marketplace)
 // =====================================================================
+Route::post('/login', [AuthController::class, 'login']);
 Route::get('/produk', [MarketplaceController::class, 'index']);
 Route::get('/produk/{id}', [MarketplaceController::class, 'show']);
-// TODO Andika: POST /api/login, POST /api/logout, CRUD /api/admin/petani
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    // TODO Andika: CRUD /api/admin/petani
+});
 
 // =====================================================================
 // MODUL 2 — ADISTY (Kelola Produk Panen & Edukasi Pertanian)
