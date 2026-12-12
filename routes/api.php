@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MarketplaceController;
+use App\Http\Controllers\Api\AdminPetaniController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', function () {
@@ -20,6 +21,7 @@ Route::get('/produk/{id}', [MarketplaceController::class, 'show']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::apiResource('/admin/petani', AdminPetaniController::class);
     // TODO Andika: CRUD /api/admin/petani
 });
 
