@@ -10,10 +10,15 @@ return new class extends Migration
     {
         Schema::create('edukasi', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('judul');
             $table->string('kategori', 100);
-            $table->text('deskripsi')->nullable();
-            $table->string('url_video');
+            $table->text('ringkasan')->nullable();
+            $table->longText('konten');
+            $table->string('penulis', 150)->nullable();
+            $table->string('sumber')->nullable();
+            $table->string('video_url')->nullable();
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }

@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MarketplaceController;
 use App\Http\Controllers\Api\AdminPetaniController;
+use App\Http\Controllers\Api\PetaniProdukController;
+use App\Http\Controllers\Api\EdukasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', function () {
@@ -33,7 +35,24 @@ Route::middleware('auth:sanctum')->group(function () {
 // =====================================================================
 // MODUL 2 — ADISTY (Kelola Produk Panen & Edukasi Pertanian)
 // =====================================================================
-// TODO Adisty: GET /api/edukasi, CRUD /api/petani/produk
+Route::get('/edukasi', [EdukasiController::class, 'index']);
+Route::get('/edukasi/{id}', [EdukasiController::class, 'show']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    // CRUD Jual Panen (Dashboard Petani)
+    Route::get('/petani/produk', [PetaniProdukController::class, 'index']);
+    Route::get('/petani/produk/{id}', [PetaniProdukController::class, 'show']);
+    Route::post('/petani/produk', [PetaniProdukController::class, 'store']);
+    Route::put('/petani/produk/{id}', [PetaniProdukController::class, 'update']);
+    Route::post('/petani/produk/{id}', [PetaniProdukController::class, 'update']);
+    Route::delete('/petani/produk/{id}', [PetaniProdukController::class, 'destroy']);
+
+    // CRUD Materi Edukasi Pertanian
+    Route::post('/edukasi', [EdukasiController::class, 'store']);
+    Route::put('/edukasi/{id}', [EdukasiController::class, 'update']);
+    Route::post('/edukasi/{id}', [EdukasiController::class, 'update']);
+    Route::delete('/edukasi/{id}', [EdukasiController::class, 'destroy']);
+});
 
 // =====================================================================
 // MODUL 3 — BAGAS (Kelola Profil & Informasi Cuaca)
