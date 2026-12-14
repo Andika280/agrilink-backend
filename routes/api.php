@@ -22,7 +22,12 @@ Route::get('/produk/{id}', [MarketplaceController::class, 'show']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::apiResource('/admin/petani', AdminPetaniController::class);
-    // TODO Andika: CRUD /api/admin/petani
+
+    // CRUD Produk (Dashboard Admin)
+    Route::post('/produk', [MarketplaceController::class, 'store']);
+    Route::put('/produk/{id}', [MarketplaceController::class, 'update']);
+    Route::post('/produk/{id}', [MarketplaceController::class, 'update']);
+    Route::delete('/produk/{id}', [MarketplaceController::class, 'destroy']);
 });
 
 // =====================================================================

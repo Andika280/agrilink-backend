@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Produk;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MarketplaceController extends Controller
 {
@@ -42,6 +43,111 @@ class MarketplaceController extends Controller
             'success' => true,
             'message' => 'Detail produk berhasil diambil',
             'data' => $produk,
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        if (!$request->filled('nama_produk') && $request->filled('nama')) {
+            $request->merge(['nama_produk' => $request->nama]);
+        }
+
+        $validated = $request->validate([
+            'nama_produk' => 'required|string|max:255',
+            'kategori'    => 'required|string|max:100',
+            'harga'       => 'required|numeric|min:0',
+            'stok'        => 'required|integer|min:0',
+            'deskripsi'   => 'nullable|string',
+            'user_id'     => 'nullable|exists:users,id',
+        ]);
+
+        $validated['user_id'] = $validated['user_id'] ?? $request->user()->id;
+
+        if ($request->hasFile('gambar')) {
+            $request->validate([
+                'gambar' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            ]);
+            $validated['gambar'] = $request->file('gambar')->store('produk', 'public');
+        } elseif ($request->filled('gambar')) {
+            $validated['gambar'] = $request->gambar;
+        }
+
+        $produk = Produk::create($validated);
+        $produk->load('petani:id,name,no_wa,alamat');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Produk berhasil ditambahkan',
+            'data'    => $produk,
+        ], 201);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $produk = Produk::find($id);
+
+        if (!$produk) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Produk tidak ditemukan',
+            ], 404);
+        }
+
+        if (!$request->filled('nama_produk') && $request->filled('nama')) {
+            $request->merge(['nama_produk' => $request->nama]);
+        }
+
+        $validated = $request->validate([
+            'nama_produk' => 'sometimes|required|string|max:255',
+            'kategori'    => 'sometimes|required|string|max:100',
+            'harga'       => 'sometimes|required|numeric|min:0',
+            'stok'        => 'sometimes|required|integer|min:0',
+            'deskripsi'   => 'nullable|string',
+            'user_id'     => 'nullable|exists:users,id',
+        ]);
+
+        if ($request->hasFile('gambar')) {
+            $request->validate([
+                'gambar' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            ]);
+            if ($produk->gambar && Storage::disk('public')->exists($produk->gambar)) {
+                Storage::disk('public')->delete($produk->gambar);
+            }
+            $validated['gambar'] = $request->file('gambar')->store('produk', 'public');
+        } elseif ($request->filled('gambar')) {
+            $validated['gambar'] = $request->gambar;
+        }
+
+        $produk->update($validated);
+        $produk->load('petani:id,name,no_wa,alamat');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Produk berhasil diperbarui',
+            'data'    => $produk,
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        $produk = Produk::find($id);
+
+        if (!$produk) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Produk tidak ditemukan',
+            ], 404);
+        }
+
+        if ($produk->gambar && Storage::disk('public')->exists($produk->gambar)) {
+            Storage::disk('public')->delete($produk->gambar);
+        }
+
+        $produk->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Produk berhasil dihapus',
         ]);
     }
 }
