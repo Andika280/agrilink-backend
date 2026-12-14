@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\MarketplaceController;
 use App\Http\Controllers\Api\AdminPetaniController;
 use App\Http\Controllers\Api\PetaniProdukController;
 use App\Http\Controllers\Api\EdukasiController;
+use App\Http\Controllers\Api\HomeController;
+use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\WeatherController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', function () {
@@ -55,6 +58,21 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 // =====================================================================
-// MODUL 3 — BAGAS (Kelola Profil & Informasi Cuaca)
+// MODUL 3 — BAGAS (Home, Kelola Profil & Informasi Cuaca)
 // =====================================================================
-// TODO Bagas: GET /api/cuaca, GET/PUT /api/profil
+Route::get('/cuaca', [WeatherController::class, 'index']);
+Route::get('/cuaca/prakiraan', [WeatherController::class, 'forecast']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    // Home / Ringkasan Dashboard
+    Route::get('/home', [HomeController::class, 'index']);
+
+    // Kelola Profil Pengguna
+    Route::get('/profil', [ProfileController::class, 'show']);
+    Route::put('/profil', [ProfileController::class, 'update']);
+    Route::post('/profil', [ProfileController::class, 'update']); // Dukungan POST seperti di Modul 1
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword']);
+
+    // Tambah Log Cuaca (Opsional untuk Admin/Petani)
+    Route::post('/cuaca', [WeatherController::class, 'store']);
+});
