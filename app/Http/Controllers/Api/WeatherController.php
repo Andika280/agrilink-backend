@@ -260,36 +260,36 @@ class WeatherController extends Controller
         $persenTanah = $soilMoisture !== null ? round($soilMoisture * 100) : null;
 
         // Pilih 3 komoditas pertanian umum Indonesia sesuai kondisi cuaca & elevasi real-time
-        if ($isRain || ($persenTanah !== null && $persenTanah >= 35) || $kelembaban >= 85) {
+        if ($isRain || ($persenTanah !== null && $persenTanah >= 45)) {
             $judulWiki = 'Padi|Kangkung|Bayam';
             $status = 'Sangat Cocok';
             $icons = [
                 ['icon' => 'bi bi-droplet-fill', 'color' => '#0288d1', 'bg' => '#e1f5fe'],
-                ['icon' => 'bi bi-tree-fill',    'color' => '#2e7d32', 'bg' => '#e8f5e9'],
-                ['icon' => 'bi bi-flower3',      'color' => '#ffa000', 'bg' => '#fff8e1'],
+                ['icon' => 'bi bi-tree-fill', 'color' => '#2e7d32', 'bg' => '#e8f5e9'],
+                ['icon' => 'bi bi-flower3', 'color' => '#ffa000', 'bg' => '#fff8e1'],
             ];
         } elseif ($suhu <= 24 && $elevasi >= 500) {
             $judulWiki = 'Kentang|Wortel|Kubis';
             $status = 'Sangat Cocok';
             $icons = [
                 ['icon' => 'bi bi-flower1', 'color' => '#2e7d32', 'bg' => '#e8f5e9'],
-                ['icon' => 'bi bi-snow2',   'color' => '#0288d1', 'bg' => '#e1f5fe'],
+                ['icon' => 'bi bi-snow2', 'color' => '#0288d1', 'bg' => '#e1f5fe'],
                 ['icon' => 'bi bi-flower3', 'color' => '#ef6c00', 'bg' => '#fff3e0'],
             ];
         } elseif ($suhu >= 29) {
             $judulWiki = 'Bawang merah|Semangka|Jagung';
             $status = 'Sangat Cocok';
             $icons = [
-                ['icon' => 'bi bi-sun-fill',             'color' => '#f57c00', 'bg' => '#fff3e0'],
+                ['icon' => 'bi bi-sun-fill', 'color' => '#f57c00', 'bg' => '#fff3e0'],
                 ['icon' => 'bi bi-brightness-high-fill', 'color' => '#d84315', 'bg' => '#fbe9e7'],
-                ['icon' => 'bi bi-flower3',              'color' => '#ffa000', 'bg' => '#fff8e1'],
+                ['icon' => 'bi bi-flower3', 'color' => '#ffa000', 'bg' => '#fff8e1'],
             ];
         } else {
             $judulWiki = 'Cabai|Jagung|Tomat';
             $status = 'Cocok';
             $icons = [
-                ['icon' => 'bi bi-fire',      'color' => '#d84315', 'bg' => '#fbe9e7'],
-                ['icon' => 'bi bi-flower3',   'color' => '#ffa000', 'bg' => '#fff8e1'],
+                ['icon' => 'bi bi-fire', 'color' => '#d84315', 'bg' => '#fbe9e7'],
+                ['icon' => 'bi bi-flower3', 'color' => '#ffa000', 'bg' => '#fff8e1'],
                 ['icon' => 'bi bi-tree-fill', 'color' => '#2e7d32', 'bg' => '#e8f5e9'],
             ];
         }
@@ -299,12 +299,12 @@ class WeatherController extends Controller
 
         try {
             $response = $this->httpClient()->get('https://id.wikipedia.org/w/api.php', [
-                'action'      => 'query',
-                'titles'      => $judulWiki,
-                'prop'        => 'pageprops',
-                'ppprop'      => 'wikibase-shortdesc',
-                'redirects'   => 1,
-                'format'      => 'json',
+                'action' => 'query',
+                'titles' => $judulWiki,
+                'prop' => 'pageprops',
+                'ppprop' => 'wikibase-shortdesc',
+                'redirects' => 1,
+                'format' => 'json',
             ]);
 
             if ($response->successful()) {
@@ -341,12 +341,12 @@ class WeatherController extends Controller
             $style = $icons[$index % count($icons)];
 
             $hasil[] = [
-                'nama'       => $namaTanaman,
-                'status'     => $status,
-                'deskripsi'  => "Data {$namaKota} ({$elevasi} mdpl, suhu {$suhu}°C, {$kondisi}{$infoTanah}) sesuai untuk budidaya {$namaTanaman}.",
-                'icon'       => $style['icon'],
+                'nama' => $namaTanaman,
+                'status' => $status,
+                'deskripsi' => "Data {$namaKota} ({$elevasi} mdpl, suhu {$suhu}°C, {$kondisi}{$infoTanah}) sesuai untuk budidaya {$namaTanaman}.",
+                'icon' => $style['icon'],
                 'icon_color' => $style['color'],
-                'icon_bg'    => $style['bg'],
+                'icon_bg' => $style['bg'],
             ];
         }
 
