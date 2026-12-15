@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
+        $admin = User::create([
             'name' => 'Admin Agrilink',
             'email' => 'admin@agrilink.id',
             'password' => Hash::make('password123'),
@@ -77,18 +77,28 @@ class DatabaseSeeder extends Seeder
 
         Edukasi::insert([
             [
+                'user_id' => $admin->id,
                 'judul' => 'Cara Mengatasi Hama Kutu Daun pada Tanaman Cabai',
-                'kategori' => 'Pengendalian Hama',
-                'deskripsi' => 'Panduan pembuatan pestisida nabati dari bawang putih dan daun mimba.',
-                'url_video' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'kategori' => 'Hama',
+                'ringkasan' => 'Panduan pembuatan pestisida nabati dari bawang putih dan daun mimba.',
+                'konten' => 'Panduan pembuatan pestisida nabati dari bawang putih dan daun mimba untuk mengendalikan serangan kutu daun secara aman.',
+                'penulis' => 'Admin Agrilink',
+                'sumber' => 'Balai Penyuluhan Pertanian',
+                'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'foto' => null,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
+                'user_id' => $admin->id,
                 'judul' => 'Teknik Pemupukan Berimbang untuk Tanaman Padi',
-                'kategori' => 'Budidaya & Pupuk',
-                'deskripsi' => 'Langkah penjadwalan pupuk organik dan NPK sesuai fase tumbuh.',
-                'url_video' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'kategori' => 'Teknik Tanam',
+                'ringkasan' => 'Langkah penjadwalan pupuk organik dan NPK sesuai fase tumbuh.',
+                'konten' => 'Langkah penjadwalan pupuk organik dan NPK sesuai fase tumbuh tanaman padi agar hasil panen lebih optimal.',
+                'penulis' => 'Admin Agrilink',
+                'sumber' => 'Kementerian Pertanian',
+                'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'foto' => null,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
